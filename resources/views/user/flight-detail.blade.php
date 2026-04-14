@@ -87,7 +87,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="block text-sm font-medium text-slate-700 mb-2">Data Penumpang (JSON)</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">representative passenger data</label>
                         <textarea name="passenger_details[0][name]" placeholder="Nama Lengkap Penumpang" 
                             class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-500 focus:border-transparent mb-2" required></textarea>
                         <textarea name="passenger_details[0][id_number]" placeholder="Nomor KTP/Passport" 

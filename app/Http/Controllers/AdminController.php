@@ -152,7 +152,7 @@ class AdminController extends Controller
         return redirect()->route('admin.airports')->with('success', 'Airport deleted successfully!');
     }
 
-    // User Account Management
+    // User Management
     public function users()
     {
         $users = User::latest()->paginate(15);
@@ -227,18 +227,19 @@ class AdminController extends Controller
         return view('admin.bookings.index', compact('bookings'));
     }
 
+    // ✅ FIXED: CONFIRM BOOKING (jadi DONE)
     public function confirmBooking(Booking $booking)
 {
-    // hanya booking pending yang boleh dikonfirmasi
-    if ($booking->status !== 'pending') {
-        return back()->with('error', 'Booking sudah diproses');
+    // hanya boleh konfirmasi kalau sudah bayar
+    if ($booking->status !== 'paid') {
+        return back()->with('error', 'Booking harus sudah dibayar dulu');
     }
 
     $booking->update([
-        'status' => 'confirmed'
+        'status' => 'done'
     ]);
 
-    return back()->with('success', 'Booking dikonfirmasi, user bisa bayar');
+    return back()->with('success', 'Booking selesai (done)');
 }
 
     public function cancelBooking(Booking $booking)
@@ -255,14 +256,14 @@ class AdminController extends Controller
         return redirect()->route('admin.bookings')->with('success', 'Booking cancelled successfully!');
     }
 
-    // History
+    // ✅ FIXED: HISTORY (include done)
     public function history()
-{
-    $bookings = Booking::with(['user', 'flight'])
-        ->where('status', 'paid') // INI KUNCI NYA
-        ->latest()
-        ->paginate(10);
+    {
+        $bookings = Booking::with(['user', 'flight'])
+            ->whereIn('status', ['paid', 'done'])
+            ->latest()
+            ->paginate(10);
 
-    return view('admin.history', compact('bookings'));
-}
+        return view('admin.history', compact('bookings'));
+    }
 }

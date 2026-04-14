@@ -66,10 +66,10 @@
                                 <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
     
                                     <!-- Button Bayar -->
-                                    <a href="{{ route('user.payment', $booking) }}" 
-                                       class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition btn-3d text-sm text-center">
-                                        Bayar
-                                    </a>
+                                    <a href="{{ route('user.payment', $booking) }}"
+   class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition btn-3d text-sm text-center block">
+    Bayar Sekarang
+</a>
                                 
                                     <!-- Button Detail -->
                                     <a href="{{ route('user.checkout', $booking) }}" 

@@ -68,17 +68,12 @@
                 <div class="space-y-2">
                     <label class="flex items-center gap-2 border p-3 rounded-lg hover:bg-slate-50 cursor-pointer">
                         <input type="radio" name="payment_method" value="transfer">
-                        Transfer Bank
+                        Bank BCA (123456789)
                     </label>
 
                     <label class="flex items-center gap-2 border p-3 rounded-lg hover:bg-slate-50 cursor-pointer">
                         <input type="radio" name="payment_method" value="ewallet">
-                        E-Wallet (OVO / Dana / Gopay)
-                    </label>
-
-                    <label class="flex items-center gap-2 border p-3 rounded-lg hover:bg-slate-50 cursor-pointer">
-                        <input type="radio" name="payment_method" value="va">
-                        Virtual Account
+                        Gopay (123456789)
                     </label>
                 </div>
             </div>

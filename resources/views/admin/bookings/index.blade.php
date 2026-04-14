@@ -70,13 +70,13 @@
                                     @endif
 
                                     {{-- KONFIRM / CANCEL --}}
-                                    @if($booking->status == 'pending')
-                                        <form method="POST" action="{{ route('admin.bookings.confirm', $booking) }}">
-                                            @csrf
-                                            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
-                                                Konfirmasi
-                                            </button>
-                                        </form>
+                                    @if($booking->status == 'paid' && $booking->payment_proof)
+                                    <form method="POST" action="{{ route('admin.bookings.confirm', $booking) }}">
+                                        @csrf
+                                        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm">
+                                            Konfirmasi (Selesai)
+                                        </button>
+                                    </form>
 
                                         <form method="POST" action="{{ route('admin.bookings.cancel', $booking) }}">
                                             @csrf

@@ -166,14 +166,11 @@ public function searchFlights(Request $request)
     return view('user.history', compact('bookings'));
 }
 
-    public function payment($booking)
+public function payment($booking)
 {
     $booking = Booking::with('flight')->findOrFail($booking);
 
-    // sekarang sudah OBJECT, aman dipakai
-    if ($booking->status !== 'confirmed') {
-        return back()->with('error', 'Menunggu konfirmasi admin sebelum pembayaran');
-    }
+    // ❌ HAPUS validasi confirmed (tidak dipakai di sistem kamu)
 
     return view('user.payment', compact('booking'));
 }
