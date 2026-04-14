@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('flight_id')->constrained()->onDelete('cascade');
             $table->integer('passengers');
             $table->decimal('total_price', 10, 2);
-            $table->enum('status', ['pending', 'confirmed', 'cancelled'])->default('pending');
+            $table->enum('status', ['pending', 'confirmed', 'cancelled', 'verified']);
             $table->text('passenger_details')->nullable(); // JSON stored as text
             $table->timestamps();
         });

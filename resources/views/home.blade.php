@@ -12,7 +12,7 @@
         </svg>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center">
             <h1 class="text-5xl md:text-6xl font-bold text-slate-800 mb-6 fade-in-up">
                 Terbang ke Mana Saja<br>

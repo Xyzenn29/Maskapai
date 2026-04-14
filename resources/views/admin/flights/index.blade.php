@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center mb-8">
             <div>
                 <h1 class="text-4xl font-bold text-slate-800 mb-2 fade-in-up">Kelola Penerbangan</h1>

@@ -12,7 +12,7 @@
     
     <!-- Navigation -->
     <nav class="bg-white/90 backdrop-blur-md shadow-sm fixed w-full top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}" class="flex items-center space-x-2 group">
@@ -42,8 +42,11 @@
                             <a href="{{ route('maskapai.users') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition font-medium">Daftar Akun</a>
                             <a href="{{ route('maskapai.history') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition font-medium">History</a>
                         @else
-                            <a href="{{ route('user.search') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition">Cari Penerbangan</a>
-                            <a href="{{ route('user.dashboard') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition">Pesanan Saya</a>
+                            <!-- User Navbar -->
+                            <a href="{{ route('user.dashboard') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition font-medium">Home</a>
+                            <a href="{{ route('user.search') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition font-medium">Search</a>
+                            <a href="{{ route('user.checkout.list') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition font-medium">Checkout</a>
+                            <a href="{{ route('user.history') }}" class="text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-slate-100 transition font-medium">History</a>
                         @endif
                         
                         <div x-data="{ open: false }" class="relative">
@@ -98,8 +101,11 @@
                         <a href="{{ route('maskapai.users') }}" class="block text-slate-600 hover:text-slate-900 py-2 font-medium">Daftar Akun</a>
                         <a href="{{ route('maskapai.history') }}" class="block text-slate-600 hover:text-slate-900 py-2 font-medium">History</a>
                     @else
-                        <a href="{{ route('user.search') }}" class="block text-slate-600 hover:text-slate-900 py-2">Cari Penerbangan</a>
-                        <a href="{{ route('user.dashboard') }}" class="block text-slate-600 hover:text-slate-900 py-2">Pesanan Saya</a>
+                        <!-- User Mobile Menu -->
+                        <a href="{{ route('user.dashboard') }}" class="block text-slate-600 hover:text-slate-900 py-2 font-medium">Home</a>
+                        <a href="{{ route('user.search') }}" class="block text-slate-600 hover:text-slate-900 py-2 font-medium">Transaksi</a>
+                        <a href="{{ route('user.checkout.list') }}" class="block text-slate-600 hover:text-slate-900 py-2 font-medium">Checkout</a>
+                        <a href="{{ route('user.history') }}" class="block text-slate-600 hover:text-slate-900 py-2 font-medium">History</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -136,7 +142,7 @@
 
     <!-- Footer -->
     <footer class="bg-slate-800 text-slate-300 py-8 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <p>&copy; {{ date('Y') }} SkyWings. All rights reserved.</p>
                 <p class="text-sm text-slate-400 mt-2">Terbang dengan nyaman dan aman bersama kami</p>

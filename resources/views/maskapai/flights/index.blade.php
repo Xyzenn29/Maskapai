@@ -2,7 +2,7 @@
 @section('title', 'Kelola Penerbangan')
 @section('content')
 <div class="bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center mb-8">
             <h1 class="text-4xl font-bold text-slate-800 fade-in-up">Kelola Penerbangan</h1>
             <a href="{{ route('maskapai.flights.create') }}" class="bg-slate-700 text-white px-6 py-3 rounded-lg hover:bg-slate-800 transition btn-3d font-medium">+ Tambah Penerbangan</a>

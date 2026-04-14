@@ -200,7 +200,7 @@ class AdminController extends Controller
         ]);
 
         $data = $request->only(['name', 'email', 'role', 'phone']);
-        
+
         if ($request->filled('password')) {
             $request->validate(['password' => 'min:8']);
             $data['password'] = Hash::make($request->password);
@@ -223,32 +223,46 @@ class AdminController extends Controller
         $bookings = Booking::with(['user', 'flight.originAirport', 'flight.destinationAirport'])
             ->latest()
             ->paginate(15);
+
         return view('admin.bookings.index', compact('bookings'));
     }
 
     public function confirmBooking(Booking $booking)
-    {
-        $booking->update(['status' => 'confirmed']);
-        return redirect()->route('admin.bookings')->with('success', 'Booking confirmed successfully!');
+{
+    // hanya booking pending yang boleh dikonfirmasi
+    if ($booking->status !== 'pending') {
+        return back()->with('error', 'Booking sudah diproses');
     }
+
+    $booking->update([
+        'status' => 'confirmed'
+    ]);
+
+    return back()->with('success', 'Booking dikonfirmasi, user bisa bayar');
+}
 
     public function cancelBooking(Booking $booking)
     {
         $flight = $booking->flight;
-        $flight->available_seats += $booking->passengers;
-        $flight->save();
+
+        if ($booking->status !== 'cancelled') {
+            $flight->available_seats += $booking->passengers;
+            $flight->save();
+        }
 
         $booking->update(['status' => 'cancelled']);
+
         return redirect()->route('admin.bookings')->with('success', 'Booking cancelled successfully!');
     }
 
     // History
     public function history()
-    {
-        $bookings = Booking::with(['user', 'flight.originAirport', 'flight.destinationAirport'])
-            ->whereIn('status', ['confirmed', 'cancelled'])
-            ->latest()
-            ->paginate(20);
-        return view('admin.history', compact('bookings'));
-    }
+{
+    $bookings = Booking::with(['user', 'flight'])
+        ->where('status', 'paid') // INI KUNCI NYA
+        ->latest()
+        ->paginate(10);
+
+    return view('admin.history', compact('bookings'));
+}
 }
